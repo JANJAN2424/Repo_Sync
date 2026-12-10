@@ -102,9 +102,9 @@ export default function Home() {
         <div className="dashboard-content">
           <div className="page-heading">
             <div>
-              <div className="eyebrow"><span className="eyebrow-line" /> YOUR REPOSITORY OVERVIEW</div>
+              <div className="eyebrow"><span className="eyebrow-line" /> DASHBOARD NG BISAYA NA VIBE CODER HAHAHA BA IS LIW!</div>
               <h1>Bisakol Ka Boii Hahaha<span className="heading-period">.</span></h1>
-              <p className="page-subtitle">A clear view of your GitHub repositories, all in one place.</p>
+              <p className="page-subtitle">Para dali da mag delete og repo sa github. Tapos dali da mag private og public ng repo ba hahaha</p>
             </div>
             <a className="primary-button" href="/settings"><Icon name="plus" size={17} /> E Connect imo GitHub Token <Icon name="arrow" size={15} /></a>
           </div>
