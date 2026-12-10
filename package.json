@@ -6,18 +6,44 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "build:desktop": "npm run build && node scripts/copy-standalone.mjs && electron-builder --win portable"
   },
   "dependencies": {
     "next": "16.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
+  "main": "electron/main.cjs",
+  "build": {
+    "appId": "com.reposync.desktop",
+    "productName": "RepoSync",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "electron/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": ".next/standalone",
+        "to": "standalone"
+      }
+    ],
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "artifactName": "RepoSync-${version}-Portable.${ext}"
+    }
+  },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
     "tailwindcss": "4.3.3",
