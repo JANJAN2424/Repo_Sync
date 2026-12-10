@@ -72,7 +72,7 @@ export function AppFrame({ children }: { children: ReactNode }) {
       </div>
     </aside>
     <section className="main-panel">
-      <header className="topbar"><div className="breadcrumb"><span>Workspace</span><Icon name="chevron" size={14} /><strong>{title}</strong></div><div className="topbar-right"><span className={`connection-pill${user ? " connection-pill-connected" : ""}`}><i />{user ? `@${user.login}` : loading ? "Connecting…" : "Not connected"}</span><span className="topbar-divider" /><a className="avatar" href="/settings" aria-label="Open settings">{user ? user.login.slice(0, 1).toUpperCase() : "?"}</a></div></header>
+      <header className="topbar"><div className="breadcrumb"><span>Workspace</span><Icon name="chevron" size={14} /><strong>{title}</strong></div><div className="topbar-right"><span className={`connection-pill${user ? " connection-pill-connected" : ""}`}><i />{user ? `@${user.login}` : loading ? "Connecting…" : "Not connected"}</span><span className="topbar-divider" /><a className="avatar" href="/settings" aria-label={user ? `GitHub profile for @${user.login}; open settings` : "Open settings"}>{user ? <Image src={user.avatar_url} alt="" width={28} height={28} unoptimized /> : "?"}</a></div></header>
       {children}
     </section>
   </main>;

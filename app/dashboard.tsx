@@ -95,7 +95,7 @@ export default function Home() {
           <div className="topbar-right">
             <span className={`connection-pill${user ? " connection-pill-connected" : ""}`}><i /> {user ? `@${user.login}` : loading ? "Connecting…" : "Not connected"}</span>
             <span className="topbar-divider" />
-            <a className="avatar" href="/settings" aria-label="Open settings">?</a>
+            <a className="avatar" href="/settings" aria-label={user ? `GitHub profile for @${user.login}; open settings` : "Open settings"}>{user ? <Image src={user.avatar_url} alt="" width={28} height={28} unoptimized /> : "?"}</a>
           </div>
         </header>
 
@@ -103,10 +103,10 @@ export default function Home() {
           <div className="page-heading">
             <div>
               <div className="eyebrow"><span className="eyebrow-line" /> YOUR REPOSITORY OVERVIEW</div>
-              <h1>Good to see you<span className="heading-period">.</span></h1>
+              <h1>Bisakol Ka Boii Hahaha<span className="heading-period">.</span></h1>
               <p className="page-subtitle">A clear view of your GitHub repositories, all in one place.</p>
             </div>
-            <a className="primary-button" href="/settings"><Icon name="plus" size={17} /> Connect GitHub <Icon name="arrow" size={15} /></a>
+            <a className="primary-button" href="/settings"><Icon name="plus" size={17} /> E Connect imo GitHub Token <Icon name="arrow" size={15} /></a>
           </div>
 
           <div className="metrics-grid">
