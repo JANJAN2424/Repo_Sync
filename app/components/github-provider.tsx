@@ -23,7 +23,16 @@ type GitHubContextValue = {
 
 const STORAGE_KEY = "repokeeper.github-token";
 const HISTORY_KEY = "repokeeper.deletion-history";
+const HISTORY_RETENTION_MS = 3 * 24 * 60 * 60 * 1000;
 const GitHubContext = createContext<GitHubContextValue | null>(null);
+
+function removeExpiredHistory(history: DeletedRepository[], now = Date.now()) {
+  const cutoff = now - HISTORY_RETENTION_MS;
+  return history.filter((item) => {
+    const deletedAt = Date.parse(item.deleted_at);
+    return Number.isFinite(deletedAt) && deletedAt >= cutoff;
+  });
+}
 
 async function github<T>(path: string, token: string): Promise<T> {
   let response: Response;
@@ -83,9 +92,13 @@ export function GitHubProvider({ children }: { children: ReactNode }) {
     const stored = window.localStorage.getItem(STORAGE_KEY);
     if (stored) void loadAccount(stored, false).catch(() => undefined);
     try {
-      setDeletionHistory(JSON.parse(window.localStorage.getItem(HISTORY_KEY) ?? "[]") as DeletedRepository[]);
+      const history = JSON.parse(window.localStorage.getItem(HISTORY_KEY) ?? "[]") as DeletedRepository[];
+      const recentHistory = removeExpiredHistory(Array.isArray(history) ? history : []);
+      window.localStorage.setItem(HISTORY_KEY, JSON.stringify(recentHistory));
+      setDeletionHistory(recentHistory);
     } catch {
       setDeletionHistory([]);
+      window.localStorage.removeItem(HISTORY_KEY);
     }
   }, [loadAccount]);
 
@@ -111,7 +124,7 @@ export function GitHubProvider({ children }: { children: ReactNode }) {
     const record = { full_name: fullName, deleted_at: new Date().toISOString() };
     setRepos((current) => current.filter((repo) => repo.full_name !== fullName));
     setDeletionHistory((current) => {
-      const updated = [record, ...current];
+      const updated = removeExpiredHistory([record, ...current]);
       window.localStorage.setItem(HISTORY_KEY, JSON.stringify(updated));
       return updated;
     });
